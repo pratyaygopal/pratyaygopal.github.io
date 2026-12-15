@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f4">
-  <meta name="description" content="Ternary Bonsai 1.7B runs its entire decode loop in the programmable logic of the AMD Kria KV260.">
+  <meta name="description" content="The full Ternary Bonsai 1.7B decode loop runs in FPGA logic on the Kria KV260.">
   <title>Bonsai Hachi | Goonix</title>
   <link rel="icon" href="assets/bonsai.png">
   <link rel="stylesheet" href="../bonsai-hachi/assets/site.css">
@@ -15,7 +15,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href="./"><img class="bonsai-mark" src="assets/bonsai.png" width="35" height="25" alt="">Bonsai Hachi</a>
+      <a class="brand" href="./"><img class="accelerator-mark" src="assets/bonsai.png" width="35" height="25" alt="">Bonsai Hachi</a>
       <nav aria-label="Main navigation">
         <a href="#demo">Demo</a>
         <a href="#benchmarks">Benchmarks</a>
@@ -28,14 +28,14 @@
       <div class="hero-copy">
         <p class="eyebrow accent"><span class="dash"></span> KV260 language model accelerator</p>
         <h1>Bonsai <em>Hachi.</em></h1>
-        <p class="name-note"><i lang="ja">Hachi</i> means “pot” in Japanese. The FPGA is the pot that holds the Bonsai model.</p>
-        <p class="lead">Ternary Bonsai 1.7B runs its entire decode loop in the programmable logic of the AMD Kria KV260.</p>
+        <p class="name-note">Hachi means “pot” in Japanese. The FPGA is the pot that holds the Bonsai model.</p>
+        <p class="lead">The full Ternary Bonsai 1.7B decode loop runs in FPGA logic on the Kria KV260.</p>
         <div class="actions">
           <a class="btn primary" href="#demo">Replay the board run <span aria-hidden="true">→</span></a>
           <a class="textlink" href="#benchmarks">Benchmarks <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="product-art hachi-art">
+      <figure class="product-art">
         <img src="assets/bonsai.png" width="96" height="68" alt="Pixel-art bonsai with sage-green foliage in a shallow terracotta pot" fetchpriority="high">
         <figcaption class="mono">Bonsai Hachi / KV260</figcaption>
       </figure>
@@ -55,13 +55,13 @@
         <div class="benchpanel">
           <table>
             <caption>Tokens per second</caption>
-            <thead><tr><th scope="col">Prompt size</th><th scope="col">Bonsai Hachi</th><th scope="col"><a href="../bitnest/">BitNest ↗</a></th></tr></thead>
+            <thead><tr><th scope="col">Prompt size</th><th scope="col">Bonsai Hachi</th><th scope="col"><a href="../bitnest/">BitNest</a></th></tr></thead>
             <tbody>
               <tr><th scope="row">8 tokens</th><td>15.61</td><td>9.48</td></tr>
               <tr><th scope="row">32 tokens</th><td>13.29</td><td>8.47</td></tr>
             </tbody>
           </table>
-          <p>Ternary Bonsai 1.7B at 185 MHz and BitNet b1.58 2B-4T at 245 MHz (RC7 exp2).</p>
+          <p>Ternary Bonsai 1.7B at 185 MHz and Microsoft’s BitNet b1.58 2B-4T at 245 MHz (RC7 exp2).</p>
         </div>
       </div>
     </section>
@@ -79,7 +79,7 @@
     </section>
     <section class="wrap console" id="demo" data-design="bonsai" aria-label="Recorded board runs">
       <div class="consolehead">
-        <h2>Bonsai token trace</h2>
+        <h2>Token trace</h2>
         <span class="record mono"><i></i> Board recording</span>
       </div>
       <div class="consolegrid">
@@ -121,7 +121,7 @@
   <footer>
     <div class="wrap foot">
       <a class="brand" href="../"><img class="goonix-mark" src="../directory/monogram.svg" width="25" height="25" alt="">Goonix</a>
-      <div><a href="../">Product directory</a><a href="https://github.com/pratyaygopal/bonsai-hachi">Source code ↗</a><a href="https://github.com/pratyaygopal/bonsai-hachi/blob/main/results/rtl.md">Board results ↗</a><a href="../bitnest/">BitNest →</a></div>
+      <div><a href="../">Product directory</a><a href="https://github.com/pratyaygopal/bonsai-hachi">FPGA source code</a><a href="https://github.com/pratyaygopal/bonsai-hachi/blob/main/results/rtl.md">Board results</a><a href="../bitnest/">BitNest →</a></div>
     </div>
   </footer>
   <script src="../bonsai-hachi/assets/demo.js?v=2"></script>

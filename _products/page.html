@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="$description">
+  <title>$name | Goonix</title>
+  <link rel="icon" href="$image">
+  <link rel="stylesheet" href="../bonsai-hachi/assets/site.css">
+  <link rel="stylesheet" href="../directory/product-page.css">
+  <link rel="stylesheet" href="../directory/product-art.css">
+</head>
+<body class="product-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./"><img class="accelerator-mark" src="$image" width="35" height="25" alt="">$name</a>
+      <nav aria-label="Main navigation">
+        <a href="#demo">Demo</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a class="external" href="../">Goonix</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <p class="eyebrow accent"><span class="dash"></span> KV260 language model accelerator</p>
+        <h1>$title_start<em>$title_end.</em></h1>
+        <p class="name-note">$name_note</p>
+        <p class="lead">$description</p>
+        <div class="actions">
+          <a class="btn primary" href="#demo">Replay the board run <span aria-hidden="true">→</span></a>
+          <a class="textlink" href="#benchmarks">Benchmarks <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="product-art">
+        <img src="$image" width="96" height="68" alt="$image_alt" fetchpriority="high">
+        <figcaption class="mono">$name / KV260</figcaption>
+      </figure>
+    </section>
+    <section class="wrap metrics" aria-label="$name board measurements">
+      <div><p class="eyebrow">8-token prompt</p><p class="value">$rate_8 <small>tok/s</small></p><p>Mean decode rate</p></div>
+      <div><p class="eyebrow">32-token prompt</p><p class="value">$rate_32 <small>tok/s</small></p><p>Mean decode rate</p></div>
+      <div><p class="eyebrow">FPGA clock</p><p class="value">$clock <small>MHz</small></p><p>$clock_note</p></div>
+    </section>
+    <section class="dark" id="benchmarks" aria-labelledby="benchmark-heading">
+      <div class="wrap compare">
+        <div class="section-intro">
+          <p class="eyebrow"><span class="dash"></span> Board measurements</p>
+          <h2 id="benchmark-heading">Decode throughput.</h2>
+          <p>Each rate averages two runs of eight autonomous token decisions. The accelerators use the same KV260 board and prompt lengths with different model checkpoints.</p>
+        </div>
+        <div class="benchpanel">
+          <table>
+            <caption>Tokens per second</caption>
+            <thead><tr><th scope="col">Prompt size</th><th scope="col">$name</th><th scope="col"><a href="../$other_slug/">$other_name</a></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">8 tokens</th><td>$rate_8</td><td>$other_rate_8</td></tr>
+              <tr><th scope="row">32 tokens</th><td>$rate_32</td><td>$other_rate_32</td></tr>
+            </tbody>
+          </table>
+          <p>Ternary Bonsai 1.7B at 185 MHz and Microsoft’s BitNet b1.58 2B-4T at 245 MHz (RC7 exp2).</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap arch" aria-labelledby="architecture-heading">
+      <div class="section-intro">
+        <p class="eyebrow accent"><span class="dash"></span> Architecture</p>
+        <h2 id="architecture-heading">From prompt<br> to next token.</h2>
+        <a class="textlink" href="$architecture_url">$architecture_link ↗</a>
+      </div>
+      <dl class="steps">
+        <div><dt>ARM host</dt><dd>$host</dd></div>
+        <div><dt>FPGA decoder</dt><dd>$decoder</dd></div>
+        <div><dt>$detail_heading</dt><dd>$detail</dd></div>
+      </dl>
+    </section>
+    <section class="wrap console" id="demo" data-design="$recording" aria-label="Recorded board runs">
+      <div class="consolehead">
+        <h2>Token trace</h2>
+        <span class="record mono"><i></i> Board recording</span>
+      </div>
+      <div class="consolegrid">
+        <div class="config">
+          <fieldset>
+            <legend>Prompt length</legend>
+            <div class="segments">
+              <label><input type="radio" name="length" value="8" checked><span>8 tokens</span></label>
+              <label><input type="radio" name="length" value="32"><span>32 tokens</span></label>
+            </div>
+          </fieldset>
+          <p id="checkpoint" class="modelnote">$checkpoint · $clock MHz</p>
+        </div>
+        <div class="trace">
+          <div class="tracehead">
+            <h3>Timed output IDs</h3>
+            <span class="mono" id="count">0 / 8</span>
+          </div>
+          <ol id="tokens" aria-label="Output token IDs"></ol>
+          <div class="tracebottom">
+            <div class="controlgroup">
+              <button id="play" class="btn primary" type="button">Play trace</button>
+              <button id="step" class="secondary" type="button">Step</button>
+              <button id="reset" class="secondary" type="button" disabled>Reset</button>
+            </div>
+            <p class="rate"><strong id="rate">$rate_8</strong> tok/s</p>
+          </div>
+          <p class="hint">Playback is slowed for readability. The rate is the two-run board mean.</p>
+          <span class="sr" id="status" role="status"></span>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to step through the recorded token IDs.</p></noscript>
+    </section>
+    <div class="wrap credits">
+      <p>FPGA design by <a href="$designer_url">$designer</a>.</p>
+      <a href="$guide_url">$guide_label →</a>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="../"><img class="goonix-mark" src="../directory/monogram.svg" width="25" height="25" alt="">Goonix</a>
+      <div><a href="../">Product directory</a><a href="$reference_url">$reference_label</a><a href="$results_url">Board results</a><a href="../$other_slug/">$other_name →</a></div>
+    </div>
+  </footer>
+  <script src="../bonsai-hachi/assets/demo.js?v=2"></script>
+</body>
+</html>

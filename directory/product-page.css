@@ -1,4 +1,16 @@
-/* One layout for both accelerator pages, with their own artwork and accent. */
+/* Shared by every accelerator page. */
+.product-page {
+  --accent: #98512e;
+  --bright: #ffc29e;
+}
+.product-page .accelerator-mark {
+  width: 35px;
+  height: 25px;
+  image-rendering: pixelated;
+  background: #153a37;
+  border-radius: 4px;
+}
+.product-page .benchpanel table { table-layout: fixed; }
 .product-page .hero h1 {
   font-size: clamp(45px, 6.4vw, 94px);
   white-space: nowrap;
@@ -26,4 +38,35 @@
 @media (max-width: 650px) {
   .product-page .hero h1 { font-size: clamp(43px, 12vw, 73px); }
   .product-page .hero figure { aspect-ratio: 1.7; }
+}
+
+/* Reserve space for the two introductory notes as their wording wraps. */
+.product-page .name-note { min-block-size: 2lh; }
+.product-page .hero .lead { min-block-size: 3lh; }
+.product-page thead a { text-decoration: underline; text-underline-offset: 3px; }
+.product-page .steps > div {
+  display: block;
+  padding-block: 16px;
+}
+.product-page .steps dt { margin-bottom: 4px; }
+.product-page .steps dd { min-block-size: 2lh; }
+@media (min-width: 651px) and (max-width: 1200px), (max-width: 550px) {
+  .product-page .steps dd { min-block-size: 3lh; }
+}
+@media (max-width: 650px) {
+  .product-page .foot > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px 16px;
+  }
+}
+@media (min-width: 651px) and (max-width: 750px) {
+  .product-page .hero .name-note { min-block-size: 3lh; }
+  .product-page .steps dd { min-block-size: 4lh; }
+  .product-page .foot > div {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px;
+  }
 }

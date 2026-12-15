@@ -4,19 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f4">
-  <meta name="description" content="Microsoft’s BitNet b1.58 2B-4T runs its entire decode loop in the programmable logic of the AMD Kria KV260.">
+  <meta name="description" content="The full BitNet b1.58 2B-4T decode loop runs in FPGA logic on the Kria KV260.">
   <title>BitNest | Goonix</title>
   <link rel="icon" href="assets/nest.png">
   <link rel="stylesheet" href="../bonsai-hachi/assets/site.css">
-  <link rel="stylesheet" href="assets/bitnest.css">
   <link rel="stylesheet" href="../directory/product-page.css">
   <link rel="stylesheet" href="../directory/product-art.css">
 </head>
-<body class="product-page nest-page">
+<body class="product-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href="./"><img src="assets/nest.png" width="35" height="25" alt="">BitNest</a>
+      <a class="brand" href="./"><img class="accelerator-mark" src="assets/nest.png" width="35" height="25" alt="">BitNest</a>
       <nav aria-label="Main navigation">
         <a href="#demo">Demo</a>
         <a href="#benchmarks">Benchmarks</a>
@@ -30,14 +29,14 @@
         <p class="eyebrow accent"><span class="dash"></span> KV260 language model accelerator</p>
         <h1>Bit<em>Nest.</em></h1>
         <p class="name-note">Add an “s” to BitNet and you get BitNest, a nest for the model’s bits.</p>
-        <p class="lead">Microsoft’s BitNet b1.58 2B-4T runs its entire decode loop in the programmable logic of the AMD Kria KV260.</p>
+        <p class="lead">The full BitNet b1.58 2B-4T decode loop runs in FPGA logic on the Kria KV260.</p>
         <div class="actions">
           <a class="btn primary" href="#demo">Replay the board run <span aria-hidden="true">→</span></a>
           <a class="textlink" href="#benchmarks">Benchmarks <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <figure class="product-art">
-        <img src="assets/nest.png" width="96" height="68" alt="A woven nest holding three eggs marked minus, zero and plus">
+        <img src="assets/nest.png" width="96" height="68" alt="A woven nest holding three eggs marked minus, zero and plus" fetchpriority="high">
         <figcaption class="mono">BitNest / KV260</figcaption>
       </figure>
     </section>
@@ -56,13 +55,13 @@
         <div class="benchpanel">
           <table>
             <caption>Tokens per second</caption>
-            <thead><tr><th scope="col">Prompt size</th><th scope="col">BitNest</th><th scope="col"><a href="../bonsai-hachi/">Bonsai Hachi ↗</a></th></tr></thead>
+            <thead><tr><th scope="col">Prompt size</th><th scope="col">BitNest</th><th scope="col"><a href="../bonsai-hachi/">Bonsai Hachi</a></th></tr></thead>
             <tbody>
               <tr><th scope="row">8 tokens</th><td>9.48</td><td>15.61</td></tr>
               <tr><th scope="row">32 tokens</th><td>8.47</td><td>13.29</td></tr>
             </tbody>
           </table>
-          <p>Ternary Bonsai 1.7B at 185 MHz and BitNet b1.58 2B-4T at 245 MHz (RC7 exp2).</p>
+          <p>Ternary Bonsai 1.7B at 185 MHz and Microsoft’s BitNet b1.58 2B-4T at 245 MHz (RC7 exp2).</p>
         </div>
       </div>
     </section>
@@ -74,13 +73,13 @@
       </div>
       <dl class="steps">
         <div><dt>ARM host</dt><dd>Loads the BitNet model, converts the prompt to token IDs and decodes the output into text.</dd></div>
-        <div><dt>FPGA decoder</dt><dd>Runs the transformer, updates the KV cache and scores the vocabulary. Hardware selects the next token and schedules the following step.</dd></div>
+        <div><dt>FPGA decoder</dt><dd>Updates the KV cache, scores the vocabulary and schedules the next token in hardware. Both recorded prompts yield the same eight IDs.</dd></div>
         <div><dt>Build status</dt><dd>The RC7 exp2 build ran at 245 MHz on the board. Its worst routed setup slack was −0.161 ns, short of timing closure.</dd></div>
       </dl>
     </section>
     <section class="wrap console" id="demo" data-design="bitnet" aria-label="Recorded board runs">
       <div class="consolehead">
-        <h2>BitNet token trace</h2>
+        <h2>Token trace</h2>
         <span class="record mono"><i></i> Board recording</span>
       </div>
       <div class="consolegrid">
@@ -116,13 +115,13 @@
     </section>
     <div class="wrap credits">
       <p>FPGA design by <a href="https://github.com/kyleStadler1">Kyle Stadler</a>.</p>
-      <p>Both prompt lengths produced the same eight recorded IDs.</p>
+      <a href="https://huggingface.co/microsoft/bitnet-b1.58-2B-4T">BitNet model card →</a>
     </div>
   </main>
   <footer>
     <div class="wrap foot">
       <a class="brand" href="../"><img class="goonix-mark" src="../directory/monogram.svg" width="25" height="25" alt="">Goonix</a>
-      <div><a href="../">Product directory</a><a href="../bonsai-hachi/">Bonsai Hachi →</a></div>
+      <div><a href="../">Product directory</a><a href="https://github.com/microsoft/BitNet">Model reference code</a><a href="#benchmarks">Board results</a><a href="../bonsai-hachi/">Bonsai Hachi →</a></div>
     </div>
   </footer>
   <script src="../bonsai-hachi/assets/demo.js?v=2"></script>
