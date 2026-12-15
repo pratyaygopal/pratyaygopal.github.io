@@ -6,15 +6,16 @@
   <meta name="theme-color" content="#f8f8f4">
   <meta name="description" content="Ternary Bonsai 1.7B runs its entire decode loop in the programmable logic of the AMD Kria KV260.">
   <title>Bonsai Hachi | Goonix</title>
-  <link rel="icon" href="assets/mark.svg">
+  <link rel="icon" href="assets/bonsai.png">
   <link rel="stylesheet" href="../bonsai-hachi/assets/site.css">
   <link rel="stylesheet" href="../directory/product-page.css">
+  <link rel="stylesheet" href="../directory/product-art.css">
 </head>
 <body class="product-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Bonsai Hachi</a>
+      <a class="brand" href="./"><img class="bonsai-mark" src="assets/bonsai.png" width="35" height="25" alt="">Bonsai Hachi</a>
       <nav aria-label="Main navigation">
         <a href="#demo">Demo</a>
         <a href="#benchmarks">Benchmarks</a>
@@ -27,15 +28,16 @@
       <div class="hero-copy">
         <p class="eyebrow accent"><span class="dash"></span> KV260 language model accelerator</p>
         <h1>Bonsai <em>Hachi.</em></h1>
+        <p class="name-note"><i lang="ja">Hachi</i> means “pot” in Japanese. The FPGA is the pot that holds the Bonsai model.</p>
         <p class="lead">Ternary Bonsai 1.7B runs its entire decode loop in the programmable logic of the AMD Kria KV260.</p>
         <div class="actions">
           <a class="btn primary" href="#demo">Replay the board run <span aria-hidden="true">→</span></a>
           <a class="textlink" href="#benchmarks">Benchmarks <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="board">
-        <img src="assets/kv260.webp" width="1148" height="861" alt="Kria KV260 starter kit with an orange heatsink and black cooling fan" fetchpriority="high">
-        <figcaption class="mono">AMD Kria / KV260 starter kit</figcaption>
+      <figure class="product-art hachi-art">
+        <img src="assets/bonsai.png" width="96" height="68" alt="Pixel-art bonsai with sage-green foliage in a shallow terracotta pot" fetchpriority="high">
+        <figcaption class="mono">Bonsai Hachi / KV260</figcaption>
       </figure>
     </section>
     <section class="wrap metrics" aria-label="Bonsai Hachi board measurements">
@@ -112,7 +114,7 @@
       <noscript><p>Enable JavaScript to step through the recorded token IDs.</p></noscript>
     </section>
     <div class="wrap credits">
-      <p>FPGA design by <a href="https://github.com/pratyaygopal">poiku</a>. <a href="https://www.hackster.io/prithvi-mattur/edge-computing-kv260-vision-ai-starter-kit-877e89">Board photograph ↗</a></p>
+      <p>FPGA design by <a href="https://github.com/pratyaygopal">poiku</a>.</p>
       <a href="./demo/">Chat example and setup guide →</a>
     </div>
   </main>

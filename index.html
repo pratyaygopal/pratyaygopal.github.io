@@ -8,7 +8,7 @@
   <title>Products | Goonix</title>
   <link rel="icon" href="directory/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="directory/products.css">
-  <link rel="stylesheet" href="bitnest/assets/bitnest.css">
+  <link rel="stylesheet" href="directory/product-art.css">
 </head>
 <body>
   <header class="masthead">
@@ -18,23 +18,25 @@
   <main>
     <h1>Products<span>.</span></h1>
     <div class="collection">
-      <a class="product" href="bonsai-hachi/" aria-labelledby="bonsai-name" aria-describedby="bonsai-summary">
-        <div class="visual board">
-          <img src="bonsai-hachi/assets/kv260.webp" alt="Kria KV260 FPGA starter kit" width="1148" height="861">
+      <a class="product" href="bonsai-hachi/" aria-labelledby="bonsai-name" aria-describedby="bonsai-note bonsai-summary">
+        <div class="visual product-art hachi-art">
+          <img src="bonsai-hachi/assets/bonsai.png" alt="" width="96" height="68">
         </div>
         <div class="details">
           <p class="category">Bonsai accelerator</p>
           <div class="title"><h2 id="bonsai-name">Bonsai Hachi</h2><span class="arrow" aria-hidden="true">→</span></div>
+          <p class="name-note" id="bonsai-note"><i lang="ja">Hachi</i> means “pot” in Japanese. The FPGA is the pot that holds the Bonsai model.</p>
           <p class="summary" id="bonsai-summary">A 1.7B language model running on a Kria KV260. Explore the decoder and replay its measured board runs.</p>
         </div>
       </a>
-      <a class="product" href="bitnest/" aria-labelledby="nest-name" aria-describedby="nest-summary">
-        <div class="visual nest-art">
+      <a class="product" href="bitnest/" aria-labelledby="nest-name" aria-describedby="nest-note nest-summary">
+        <div class="visual product-art">
           <img src="bitnest/assets/nest.png" width="96" height="68" alt="">
         </div>
         <div class="details">
           <p class="category">BitNet accelerator</p>
           <div class="title"><h2 id="nest-name">BitNest</h2><span class="arrow" aria-hidden="true">→</span></div>
+          <p class="name-note" id="nest-note">Add an “s” to BitNet and you get BitNest, a nest for the model’s bits.</p>
           <p class="summary" id="nest-summary">A ternary decoder for Microsoft’s BitNet b1.58 2B-4T. Step through the tokens selected by the FPGA.</p>
         </div>
       </a>

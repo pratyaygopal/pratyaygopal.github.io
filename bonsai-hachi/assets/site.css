@@ -145,6 +145,12 @@ nav,
   text-decoration: none
 }
 
+.bonsai-mark {
+  image-rendering: pixelated;
+  background: #382a25;
+  border-radius: 4px;
+}
+
 .mark {
   display: grid;
   grid-template-columns: repeat(2, 8px);
