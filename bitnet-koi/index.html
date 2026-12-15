@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BitNet Koi runs Microsoft’s ternary BitNet model on the Kria KV260. Explore the accelerator and replay its measured token decisions.">
+  <title>BitNet Koi | Goonix</title>
+  <link rel="icon" href="assets/koi.png" type="image/png">
+  <link rel="stylesheet" href="../bonsai-hachi/assets/site.css">
+  <link rel="stylesheet" href="assets/koi.css">
+</head>
+<body class="koi-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./"><img src="assets/koi.png" alt="">BitNet Koi</a>
+      <nav aria-label="Main navigation"><a href="#demo">Board demo</a><a class="external" href="../">Goonix ↗</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow accent"><span class="dash"></span> Ternary FPGA decoder</p>
+        <h1>BitNet<br><em>Koi.</em></h1>
+        <p class="lead">Microsoft’s BitNet b1.58 2B-4T, decoded one token at a time in the programmable logic of a Kria KV260.</p>
+        <div class="actions"><a class="btn primary" href="#demo">Replay the board run →</a></div>
+      </div>
+      <figure class="koi-art">
+        <img src="assets/koi.png" width="68" height="44" alt="An orange and ivory pixel-art koi swimming across a net">
+        <figcaption class="mono">BitNet Koi / KV260</figcaption>
+      </figure>
+    </section>
+    <section class="wrap metrics" aria-label="RC7 exp2 board measurements">
+      <div><p class="eyebrow">8-token prompt</p><p class="value">9.48 <small>tok/s</small></p><p>Mean decode rate</p></div>
+      <div><p class="eyebrow">32-token prompt</p><p class="value">8.47 <small>tok/s</small></p><p>Mean decode rate</p></div>
+      <div><p class="eyebrow">FPGA clock</p><p class="value">245 <small>MHz</small></p><p>RC7 exp2 board run</p></div>
+    </section>
+    <section class="wrap console" id="demo" data-design="bitnet" aria-label="Recorded board runs">
+      <div class="consolehead">
+        <h2>BitNet token trace</h2>
+        <span class="record mono"><i></i> Board recording</span>
+      </div>
+      <div class="consolegrid">
+        <div class="config">
+          <fieldset>
+            <legend>Prompt length</legend>
+            <div class="segments">
+              <label><input type="radio" name="length" value="8" checked><span>8 tokens</span></label>
+              <label><input type="radio" name="length" value="32"><span>32 tokens</span></label>
+            </div>
+          </fieldset>
+          <p id="checkpoint" class="modelnote">BitNet b1.58 2B-4T · 245 MHz</p>
+        </div>
+        <div class="trace">
+          <div class="tracehead">
+            <h3>Timed output IDs</h3>
+            <span class="mono" id="count">0 / 8</span>
+          </div>
+          <ol id="tokens" aria-label="Output token IDs"></ol>
+          <div class="tracebottom">
+            <div class="controlgroup">
+              <button id="play" class="btn primary" type="button">Play trace</button>
+              <button id="step" class="secondary" type="button">Step</button>
+              <button id="reset" class="secondary" type="button" disabled>Reset</button>
+            </div>
+            <p class="rate"><strong id="rate">9.48</strong> tok/s</p>
+          </div>
+          <p class="hint">Playback is slowed for readability. The rate is the two-run board mean.</p>
+          <span class="sr" id="status" role="status"></span>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to step through the recorded token IDs.</p></noscript>
+    </section>
+    <section class="wrap arch">
+      <div class="section-intro">
+        <p class="eyebrow accent"><span class="dash"></span> Architecture</p>
+        <h2>How Koi picks<br>the next token.</h2>
+        <p class="method">Kyle Stadler’s design runs the transformer, KV cache, vocabulary scoring and token scheduling on the FPGA. The ARM processor loads the model and converts between text and token IDs.</p>
+      </div>
+      <dl class="steps">
+        <div><dt>Recorded workload</dt><dd>Each rate averages two commands with eight autonomous decisions on the same synthetic prompt. Both prompt lengths produced the eight IDs shown in the replay.</dd></div>
+        <div><dt>Build status</dt><dd>The RC7 exp2 build ran on the board at 245 MHz. Its routed worst setup slack was −0.161 ns, short of timing closure.</dd></div>
+        <div><dt>Model</dt><dd><a class="textlink" href="https://huggingface.co/microsoft/bitnet-b1.58-2B-4T">Microsoft BitNet b1.58 2B-4T ↗</a></dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><a class="brand" href="../">Goonix</a><div><a href="../">Product directory</a><a href="https://github.com/kyleStadler1">Kyle Stadler ↗</a></div></div></footer>
+  <script src="../bonsai-hachi/assets/demo.js?v=2"></script>
+</body>
+</html>

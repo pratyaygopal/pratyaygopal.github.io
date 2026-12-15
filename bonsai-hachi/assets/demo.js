@@ -50,7 +50,9 @@ function advance() {
 
 function choose() {
   pause();
-  const design = captures[document.querySelector('[name="design"]:checked').value];
+  const model = document.querySelector("[data-design]")?.dataset.design
+    ?? document.querySelector('[name="design"]:checked').value;
+  const design = captures[model];
   const length = document.querySelector('[name="length"]:checked').value;
   capture = design[length];
   shown = 0;

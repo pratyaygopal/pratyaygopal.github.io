@@ -1,0 +1,36 @@
+.koi-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background-color: #153a37;
+  background-image: linear-gradient(45deg, transparent 48.5%, #afceac1c 49.5%, #afceac1c 50.5%, transparent 51.5%),
+                    linear-gradient(-45deg, transparent 48.5%, #afceac1c 49.5%, #afceac1c 50.5%, transparent 51.5%);
+  background-size: 44px 44px;
+}
+.koi-art img {
+  display: block;
+  width: 58%;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.koi-art figcaption {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  font-size: 12px;
+  color: #d9e8d6;
+}
+.koi-page {
+  --accent: #246057;
+  --bright: #a8dbb7;
+}
+.koi-page .hero figure { aspect-ratio: 1.38; border-radius: 5px; }
+.koi-page .brand img { width: 35px; height: auto; image-rendering: pixelated; background: #153a37; border-radius: 4px; }
+.koi-page #demo { scroll-margin-top: 16px; }
+.koi-page .console { background: #183531; }
+.koi-page #tokens .filled { border-color: #669985; background: #24493e; color: #ceefd2; }
+.koi-page .method { max-width: 65ch; margin-top: 14px; color: var(--muted); }
+.koi-page .metrics { margin-bottom: 10px; }
+.koi-page .section-intro > .method { color: var(--muted); }
+.koi-page .arch { padding-block: clamp(38px, 5vw, 74px); }

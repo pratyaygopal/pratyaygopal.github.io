@@ -4,7 +4,7 @@ A complete static website: 11 pages, responsive CSS, JavaScript interactions, an
 
 ## Publishing
 
-GitHub Pages serves this directory at [pratyaygopal.github.io/devraq](https://pratyaygopal.github.io/devraq/) from the repository’s `main` branch. The [parent homepage](../) links to both products.
+GitHub Pages serves this directory at [pratyaygopal.github.io/devraq](https://pratyaygopal.github.io/devraq/) from the repository’s `main` branch. DevRaQ is accessible by direct link and is omitted from the Goonix product directory.
 
 ## Files
 

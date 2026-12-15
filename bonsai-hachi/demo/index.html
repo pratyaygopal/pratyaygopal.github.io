@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#f8f8f4">
     <meta name="description"
-          content="Explore two language model accelerators on the AMD Kria KV260 and replay measured token traces from the board.">
+          content="Replay measured Bonsai Hachi token traces from the AMD Kria KV260.">
     <title>Bonsai Hachi | Final demo</title>
     <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/site.css">
@@ -26,54 +26,44 @@
       <div class="wrap demoheader">
         <p class="eyebrow accent"><span class="dash"></span> Final demo</p>
         <h1>Inside the decode loop<span>.</span></h1>
-        <p class="lead">Replay eight token decisions captured on the KV260. Choose a design and a prompt length to inspect its output.</p>
+        <p class="lead">Replay eight token decisions captured on the KV260. Choose a prompt length to inspect the Bonsai Hachi output.</p>
       </div>
-      <section class="wrap console" aria-label="Recorded board runs">
-        <div class="consolehead">
-          <h2>Token trace</h2>
-          <span class="record mono"><i></i> Board recording</span>
-        </div>
-        <div class="consolegrid">
-          <div class="config">
-            <fieldset>
-              <legend>Accelerator</legend>
-              <div class="segments">
-                <label>
-                  <input type="radio" name="design" value="bonsai" checked><span>Bonsai Hachi</span></label><label><input type="radio" name="design" value="bitnet"><span>BitNet</span>
-                  </label>
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend>Prompt length</legend>
-                <div class="segments">
-                  <label>
-                    <input type="radio" name="length" value="8" checked><span>8 tokens</span></label><label><input type="radio" name="length" value="32"><span>32 tokens</span>
-                    </label>
-                  </div>
-                </fieldset>
-                <p id="checkpoint" class="modelnote">Ternary Bonsai 1.7B · 185 MHz</p>
-              </div>
-              <div class="trace">
-                <div class="tracehead">
-                  <h3>Timed output IDs</h3>
-                  <span class="mono" id="count">0 / 8</span>
-                </div>
-                <ol id="tokens" aria-label="Output token IDs">
-                </ol>
-                <div class="tracebottom">
-                  <div class="controlgroup">
-                    <button id="play" class="btn primary" type="button">Play trace</button><button id="step" class="secondary" type="button">Step</button><button id="reset" class="secondary" type="button" disabled>Reset</button>
-                  </div>
-                  <p class="rate"><strong id="rate">15.61</strong> tok/s</p>
-                </div>
-                <p class="hint">Playback is slowed for readability. The rate is the two-run board mean.</p>
-                <span class="sr" id="status" role="status"></span>
-              </div>
+    <section class="wrap console" data-design="bonsai" aria-label="Recorded board runs">
+      <div class="consolehead">
+        <h2>Bonsai token trace</h2>
+        <span class="record mono"><i></i> Board recording</span>
+      </div>
+      <div class="consolegrid">
+        <div class="config">
+          <fieldset>
+            <legend>Prompt length</legend>
+            <div class="segments">
+              <label><input type="radio" name="length" value="8" checked><span>8 tokens</span></label>
+              <label><input type="radio" name="length" value="32"><span>32 tokens</span></label>
             </div>
-            <noscript>
-              <p>Enable JavaScript to replay the recording. The product page lists the measured rates for all four workloads.</p>
-            </noscript>
-          </section>
+          </fieldset>
+          <p id="checkpoint" class="modelnote">Ternary Bonsai 1.7B · 185 MHz</p>
+        </div>
+        <div class="trace">
+          <div class="tracehead">
+            <h3>Timed output IDs</h3>
+            <span class="mono" id="count">0 / 8</span>
+          </div>
+          <ol id="tokens" aria-label="Output token IDs"></ol>
+          <div class="tracebottom">
+            <div class="controlgroup">
+              <button id="play" class="btn primary" type="button">Play trace</button>
+              <button id="step" class="secondary" type="button">Step</button>
+              <button id="reset" class="secondary" type="button" disabled>Reset</button>
+            </div>
+            <p class="rate"><strong id="rate">15.61</strong> tok/s</p>
+          </div>
+          <p class="hint">Playback is slowed for readability. The rate is the two-run board mean.</p>
+          <span class="sr" id="status" role="status"></span>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to step through the recorded token IDs.</p></noscript>
+    </section>
           <section class="wrap demodetails">
             <article>
               <p class="eyebrow accent"><span class="dash"></span> Chat smoke test</p>
@@ -102,6 +92,6 @@
             <div><a href="../../">Product directory</a><a href="https://github.com/pratyaygopal/bonsai-hachi">Source code ↗</a><a href="https://github.com/pratyaygopal/bonsai-hachi/blob/main/results/rtl.md">Board results ↗</a></div>
           </div>
         </footer>
-        <script src="../assets/demo.js"></script>
+        <script src="../assets/demo.js?v=2"></script>
       </body>
     </html>
