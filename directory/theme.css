@@ -1,4 +1,36 @@
+@font-face {
+  font-family: "Poiku Mono";
+  src: url("fonts/poiku-mono/PoikuMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poiku Mono";
+  src: url("fonts/poiku-mono/PoikuMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poiku Mono";
+  src: url("fonts/poiku-mono/PoikuMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poiku Mono";
+  src: url("fonts/poiku-mono/PoikuMono-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
+  --mono: "Poiku Mono", ui-monospace, monospace;
+  font-family: var(--mono);
   color-scheme: dark;
   --canvas: #111615;
   --paper: var(--canvas);
@@ -15,3 +47,5 @@
   background-color: var(--canvas);
   color: var(--ink);
 }
+
+code, pre, kbd, samp { font-family: var(--mono); }

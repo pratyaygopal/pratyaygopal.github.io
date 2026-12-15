@@ -135,7 +135,7 @@
 .circuit p { margin: 3px 0 8px; }
 .circuit svg { display: block; width: 100%; max-width: 510px; height: auto; margin: auto; }
 .circuit svg rect { fill: var(--raised); stroke: #658574; }
-.circuit svg text { text-anchor: middle; fill: var(--ink); font: 550 14px "DM Sans", sans-serif; }
+.circuit svg text { text-anchor: middle; fill: var(--ink); font: 550 14px var(--mono); }
 .circuit .wires path { stroke: var(--signal); fill: none; stroke-width: 1.6; }
 .circuit .arrow-tip { fill: var(--signal); }
 .memory-rail span + span { border-left: 1px solid var(--line); padding-left: 14px; }
@@ -151,4 +151,7 @@
   .feedback span { top: 0; }
   .circuit { padding: 10px 6px; }
   .memory-rail span + span { border: 0; padding-left: 0; }
+}
+@media (max-width: 390px) {
+  .diagrams .section-intro h2 { font-size: clamp(28px, 9vw, 35px); }
 }
