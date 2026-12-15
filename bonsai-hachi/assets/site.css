@@ -1,3 +1,14 @@
+@font-face {
+  font-family: DM Sans;
+  src: url(dm-sans.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap
+}
+
+:root {
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace
+}
+
 * {
   box-sizing: border-box
 }
@@ -10,7 +21,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.5 var(--mono);
+  font: 16px/1.5 "DM Sans", Arial, sans-serif;
   -webkit-font-smoothing: antialiased
 }
 
@@ -689,7 +700,7 @@ legend {
 }
 
 .rate strong {
-  font: 550 26px var(--mono);
+  font: 550 26px "DM Sans", sans-serif;
   color: white;
   letter-spacing: -.045em
 }
