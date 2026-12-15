@@ -26,7 +26,11 @@
     "guide_label": "Chat example and setup guide",
     "reference_url": "https://github.com/pratyaygopal/bonsai-hachi",
     "reference_label": "FPGA source code",
-    "results_url": "https://github.com/pratyaygopal/bonsai-hachi/blob/main/results/rtl.md"
+    "results_url": "https://github.com/pratyaygopal/bonsai-hachi/blob/main/results/rtl.md",
+    "layer_block": "28 Qwen3 decoder layers",
+    "layer_detail": "Ternary projections and paged attention",
+    "head_block": "Tied vocabulary head",
+    "memory_detail": "Packed weights and a 32,768-position KV cache. From position 512, keys and values use six-bit groups with BF16 scales."
   },
   "bitnest": {
     "name": "BitNest",
@@ -55,6 +59,10 @@
     "guide_label": "BitNet model card",
     "reference_url": "https://github.com/microsoft/BitNet",
     "reference_label": "Model reference code",
-    "results_url": "#benchmarks"
+    "results_url": "#benchmarks",
+    "layer_block": "30 BitNet decoder layers",
+    "layer_detail": "Grouped-query attention and squared-ReLU feed-forward blocks",
+    "head_block": "Parallel vocabulary head",
+    "memory_detail": "Packed weights and a BF16 KV cache with five KV heads and 4,096 positions."
   }
 }

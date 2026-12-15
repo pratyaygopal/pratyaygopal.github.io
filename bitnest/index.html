@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f4">
+  <meta name="theme-color" content="#111615">
   <meta name="description" content="The full BitNet b1.58 2B-4T decode loop runs in FPGA logic on the Kria KV260.">
   <title>BitNest | Goonix</title>
   <link rel="icon" href="assets/nest.png">
+  <link rel="stylesheet" href="../directory/theme.css">
   <link rel="stylesheet" href="../bonsai-hachi/assets/site.css">
   <link rel="stylesheet" href="../directory/product-page.css">
   <link rel="stylesheet" href="../directory/product-art.css">
@@ -32,7 +33,7 @@
         <p class="lead">The full BitNet b1.58 2B-4T decode loop runs in FPGA logic on the Kria KV260.</p>
         <div class="actions">
           <a class="btn primary" href="#demo">Replay the board run <span aria-hidden="true">→</span></a>
-          <a class="textlink" href="#benchmarks">Benchmarks <span aria-hidden="true">↓</span></a>
+          <a class="textlink" href="#architecture">Architecture <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <figure class="product-art">
@@ -65,9 +66,65 @@
         </div>
       </div>
     </section>
+    <section class="wrap diagrams" id="architecture" aria-labelledby="systems-heading">
+      <div class="section-intro">
+        <p class="eyebrow accent"><span class="dash"></span> System architecture</p>
+        <h2 id="systems-heading">Inside the KV260.</h2>
+      </div>
+      <div class="schematics">
+        <figure class="schematic">
+          <figcaption>
+            <h3>Bonsai Hachi</h3>
+            <span>Ternary Bonsai 1.7B</span>
+          </figcaption>
+          <div class="diagram-node">
+            <strong>ARM host</strong>
+            <span>Tokenize the prompt and display decoded text</span>
+          </div>
+          <p class="bus"><span>↓ Prompt IDs</span><span>↑ Output IDs</span></p>
+          <div class="fabric">
+            <h4>FPGA decoder <span>185 MHz</span></h4>
+            <div class="decode-path">
+              <div class="diagram-node"><strong>28 Qwen3 decoder layers</strong><span>Ternary projections and paged attention</span></div>
+              <span class="down-arrow" aria-hidden="true">↓</span>
+              <div class="diagram-node"><strong>Tied vocabulary head</strong><span>Argmax selects the next token ID</span></div>
+              <span class="return-path" aria-hidden="true"></span>
+            </div>
+            <p class="feedback"><span aria-hidden="true">↰</span> Selected ID feeds the next decoder step</p>
+          </div>
+          <p class="bus"><span>↕ Four 128-bit AXI ports</span></p>
+          <div class="diagram-node memory"><strong>Board DDR</strong><span>Packed weights and a 32,768-position KV cache. From position 512, keys and values use six-bit groups with BF16 scales.</span></div>
+        </figure>
+
+        <figure class="schematic">
+          <figcaption>
+            <h3>BitNest</h3>
+            <span>BitNet b1.58 2B-4T</span>
+          </figcaption>
+          <div class="diagram-node">
+            <strong>ARM host</strong>
+            <span>Tokenize the prompt and display decoded text</span>
+          </div>
+          <p class="bus"><span>↓ Prompt IDs</span><span>↑ Output IDs</span></p>
+          <div class="fabric">
+            <h4>FPGA decoder <span>245 MHz</span></h4>
+            <div class="decode-path">
+              <div class="diagram-node"><strong>30 BitNet decoder layers</strong><span>Grouped-query attention and squared-ReLU feed-forward blocks</span></div>
+              <span class="down-arrow" aria-hidden="true">↓</span>
+              <div class="diagram-node"><strong>Parallel vocabulary head</strong><span>Argmax selects the next token ID</span></div>
+              <span class="return-path" aria-hidden="true"></span>
+            </div>
+            <p class="feedback"><span aria-hidden="true">↰</span> Selected ID feeds the next decoder step</p>
+          </div>
+          <p class="bus"><span>↕ Four 128-bit AXI ports</span></p>
+          <div class="diagram-node memory"><strong>Board DDR</strong><span>Packed weights and a BF16 KV cache with five KV heads and 4,096 positions.</span></div>
+        </figure>
+
+      </div>
+    </section>
     <section class="wrap arch" aria-labelledby="architecture-heading">
       <div class="section-intro">
-        <p class="eyebrow accent"><span class="dash"></span> Architecture</p>
+        <p class="eyebrow accent"><span class="dash"></span> BitNest implementation</p>
         <h2 id="architecture-heading">From prompt<br> to next token.</h2>
         <a class="textlink" href="https://huggingface.co/microsoft/bitnet-b1.58-2B-4T">Explore the model ↗</a>
       </div>

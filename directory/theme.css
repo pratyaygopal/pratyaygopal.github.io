@@ -1,0 +1,17 @@
+:root {
+  color-scheme: dark;
+  --canvas: #111615;
+  --paper: var(--canvas);
+  --surface: #1b2320;
+  --raised: #25312c;
+  --ink: #f1f3ec;
+  --muted: #b6c4bb;
+  --line: #46534c;
+  --rule: var(--line);
+  --accent: #ffa878;
+  --bright: #ffc29e;
+  --signal: #9ddcc3;
+  --focus: #8ccaff;
+  background-color: var(--canvas);
+  color: var(--ink);
+}

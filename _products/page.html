@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f4">
+  <meta name="theme-color" content="#111615">
   <meta name="description" content="$description">
   <title>$name | Goonix</title>
   <link rel="icon" href="$image">
+  <link rel="stylesheet" href="../directory/theme.css">
   <link rel="stylesheet" href="../bonsai-hachi/assets/site.css">
   <link rel="stylesheet" href="../directory/product-page.css">
   <link rel="stylesheet" href="../directory/product-art.css">
@@ -32,7 +33,7 @@
         <p class="lead">$description</p>
         <div class="actions">
           <a class="btn primary" href="#demo">Replay the board run <span aria-hidden="true">→</span></a>
-          <a class="textlink" href="#benchmarks">Benchmarks <span aria-hidden="true">↓</span></a>
+          <a class="textlink" href="#architecture">Architecture <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <figure class="product-art">
@@ -65,9 +66,18 @@
         </div>
       </div>
     </section>
+    <section class="wrap diagrams" id="architecture" aria-labelledby="systems-heading">
+      <div class="section-intro">
+        <p class="eyebrow accent"><span class="dash"></span> System architecture</p>
+        <h2 id="systems-heading">Inside the KV260.</h2>
+      </div>
+      <div class="schematics">
+$architectures
+      </div>
+    </section>
     <section class="wrap arch" aria-labelledby="architecture-heading">
       <div class="section-intro">
-        <p class="eyebrow accent"><span class="dash"></span> Architecture</p>
+        <p class="eyebrow accent"><span class="dash"></span> $name implementation</p>
         <h2 id="architecture-heading">From prompt<br> to next token.</h2>
         <a class="textlink" href="$architecture_url">$architecture_link ↗</a>
       </div>

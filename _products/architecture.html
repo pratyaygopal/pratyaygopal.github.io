@@ -1,0 +1,23 @@
+<figure class="schematic">
+  <figcaption>
+    <h3>$name</h3>
+    <span>$checkpoint</span>
+  </figcaption>
+  <div class="diagram-node">
+    <strong>ARM host</strong>
+    <span>Tokenize the prompt and display decoded text</span>
+  </div>
+  <p class="bus"><span>↓ Prompt IDs</span><span>↑ Output IDs</span></p>
+  <div class="fabric">
+    <h4>FPGA decoder <span>$clock MHz</span></h4>
+    <div class="decode-path">
+      <div class="diagram-node"><strong>$layer_block</strong><span>$layer_detail</span></div>
+      <span class="down-arrow" aria-hidden="true">↓</span>
+      <div class="diagram-node"><strong>$head_block</strong><span>Argmax selects the next token ID</span></div>
+      <span class="return-path" aria-hidden="true"></span>
+    </div>
+    <p class="feedback"><span aria-hidden="true">↰</span> Selected ID feeds the next decoder step</p>
+  </div>
+  <p class="bus"><span>↕ Four 128-bit AXI ports</span></p>
+  <div class="diagram-node memory"><strong>Board DDR</strong><span>$memory_detail</span></div>
+</figure>

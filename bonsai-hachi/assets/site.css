@@ -6,12 +6,6 @@
 }
 
 :root {
-  --paper: #f8f8f4;
-  --ink: #242521;
-  --muted: #5c5e56;
-  --line: #d6d7cf;
-  --accent: #b74925;
-  --bright: #ff986e;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace
 }
 
@@ -57,7 +51,7 @@ button:disabled {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #3983ce;
+  outline: 3px solid var(--focus);
   outline-offset: 4px
 }
 
@@ -214,7 +208,7 @@ nav .external {
   font-size: clamp(18px, 1.65vw, 23px);
   line-height: 1.4;
   letter-spacing: -.028em;
-  color: #4e5149
+  color: var(--muted)
 }
 
 .hero .lead {
@@ -242,7 +236,7 @@ nav .external {
 
 .primary {
   background: var(--ink);
-  color: white
+  color: var(--canvas)
 }
 
 .primary:hover {
@@ -379,7 +373,7 @@ nav .external {
 
 .dark,
 .console {
-  background: #242722;
+  background: var(--surface);
   color: #f7f7f0
 }
 
@@ -665,7 +659,7 @@ legend {
   border-radius: 3px;
   padding: 17px 0;
   font: 500 clamp(13px, 1.35vw, 20px) var(--mono);
-  color: #949b8d
+  color: #b8c1b3
 }
 
 #tokens .filled {
@@ -755,7 +749,7 @@ pre {
 }
 
 pre {
-  background: #edeee7;
+  background: var(--surface);
   border: 0;
   border-radius: 3px;
   padding: 12px 16px;
@@ -768,7 +762,7 @@ pre {
   z-index: 4;
   top: 8px;
   left: 8px;
-  background: white;
+  background: var(--raised);
   padding: 12px
 }
 
