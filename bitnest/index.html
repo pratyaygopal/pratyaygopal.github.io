@@ -3,37 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BitNest runs Microsoft’s ternary BitNet model on the Kria KV260. Explore the accelerator and replay its measured token decisions.">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="Microsoft’s BitNet b1.58 2B-4T runs its entire decode loop in the programmable logic of the AMD Kria KV260.">
   <title>BitNest | Goonix</title>
-  <link rel="icon" href="assets/nest.png" type="image/png">
+  <link rel="icon" href="assets/nest.png">
   <link rel="stylesheet" href="../bonsai-hachi/assets/site.css">
   <link rel="stylesheet" href="assets/bitnest.css">
+  <link rel="stylesheet" href="../directory/product-page.css">
 </head>
-<body class="nest-page">
+<body class="product-page nest-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href="./"><img src="assets/nest.png" alt="">BitNest</a>
-      <nav aria-label="Main navigation"><a href="#demo">Board demo</a><a class="external" href="../">Goonix ↗</a></nav>
+      <a class="brand" href="./"><img src="assets/nest.png" width="35" height="25" alt="">BitNest</a>
+      <nav aria-label="Main navigation">
+        <a href="#demo">Demo</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a class="external" href="../">Goonix</a>
+      </nav>
     </div>
   </header>
   <main id="main">
-    <section class="hero wrap">
+    <section class="wrap hero">
       <div class="hero-copy">
-        <p class="eyebrow accent"><span class="dash"></span> Ternary FPGA decoder</p>
+        <p class="eyebrow accent"><span class="dash"></span> KV260 language model accelerator</p>
         <h1>Bit<em>Nest.</em></h1>
-        <p class="lead">Microsoft’s BitNet b1.58 2B-4T, decoded one token at a time in the programmable logic of a Kria KV260.</p>
-        <div class="actions"><a class="btn primary" href="#demo">Replay the board run →</a></div>
+        <p class="lead">Microsoft’s BitNet b1.58 2B-4T runs its entire decode loop in the programmable logic of the AMD Kria KV260.</p>
+        <div class="actions">
+          <a class="btn primary" href="#demo">Replay the board run <span aria-hidden="true">→</span></a>
+          <a class="textlink" href="#benchmarks">Benchmarks <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <figure class="nest-art">
         <img src="assets/nest.png" width="96" height="68" alt="A woven nest holding three eggs marked minus, zero and plus">
         <figcaption class="mono">BitNest / A nest for bits</figcaption>
       </figure>
     </section>
-    <section class="wrap metrics" aria-label="RC7 exp2 board measurements">
+    <section class="wrap metrics" aria-label="BitNest board measurements">
       <div><p class="eyebrow">8-token prompt</p><p class="value">9.48 <small>tok/s</small></p><p>Mean decode rate</p></div>
       <div><p class="eyebrow">32-token prompt</p><p class="value">8.47 <small>tok/s</small></p><p>Mean decode rate</p></div>
       <div><p class="eyebrow">FPGA clock</p><p class="value">245 <small>MHz</small></p><p>RC7 exp2 board run</p></div>
+    </section>
+    <section class="dark" id="benchmarks" aria-labelledby="benchmark-heading">
+      <div class="wrap compare">
+        <div class="section-intro">
+          <p class="eyebrow"><span class="dash"></span> Board measurements</p>
+          <h2 id="benchmark-heading">Decode throughput.</h2>
+          <p>Each rate averages two runs of eight autonomous token decisions. The accelerators use the same KV260 board and prompt lengths with different model checkpoints.</p>
+        </div>
+        <div class="benchpanel">
+          <table>
+            <caption>Tokens per second</caption>
+            <thead><tr><th scope="col">Prompt size</th><th scope="col">BitNest</th><th scope="col"><a href="../bonsai-hachi/">Bonsai Hachi ↗</a></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">8 tokens</th><td>9.48</td><td>15.61</td></tr>
+              <tr><th scope="row">32 tokens</th><td>8.47</td><td>13.29</td></tr>
+            </tbody>
+          </table>
+          <p>Ternary Bonsai 1.7B at 185 MHz and BitNet b1.58 2B-4T at 245 MHz (RC7 exp2).</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap arch" aria-labelledby="architecture-heading">
+      <div class="section-intro">
+        <p class="eyebrow accent"><span class="dash"></span> Architecture</p>
+        <h2 id="architecture-heading">From prompt<br> to next token.</h2>
+        <a class="textlink" href="https://huggingface.co/microsoft/bitnet-b1.58-2B-4T">Explore the model ↗</a>
+      </div>
+      <dl class="steps">
+        <div><dt>ARM host</dt><dd>Loads the BitNet model, converts the prompt to token IDs and decodes the output into text.</dd></div>
+        <div><dt>FPGA decoder</dt><dd>Runs the transformer, updates the KV cache and scores the vocabulary. Hardware selects the next token and schedules the following step.</dd></div>
+        <div><dt>Build status</dt><dd>The RC7 exp2 build ran at 245 MHz on the board. Its worst routed setup slack was −0.161 ns, short of timing closure.</dd></div>
+      </dl>
     </section>
     <section class="wrap console" id="demo" data-design="bitnet" aria-label="Recorded board runs">
       <div class="consolehead">
@@ -71,20 +112,17 @@
       </div>
       <noscript><p>Enable JavaScript to step through the recorded token IDs.</p></noscript>
     </section>
-    <section class="wrap arch">
-      <div class="section-intro">
-        <p class="eyebrow accent"><span class="dash"></span> Architecture</p>
-        <h2>How BitNest picks<br>the next token.</h2>
-        <p class="method">Kyle Stadler’s design runs the transformer, KV cache, vocabulary scoring and token scheduling on the FPGA. The ARM processor loads the model and converts between text and token IDs.</p>
-      </div>
-      <dl class="steps">
-        <div><dt>Recorded workload</dt><dd>Each rate averages two commands with eight autonomous decisions on the same synthetic prompt. Both prompt lengths produced the eight IDs shown in the replay.</dd></div>
-        <div><dt>Build status</dt><dd>The RC7 exp2 build ran on the board at 245 MHz. Its routed worst setup slack was −0.161 ns, short of timing closure.</dd></div>
-        <div><dt>Model</dt><dd><a class="textlink" href="https://huggingface.co/microsoft/bitnet-b1.58-2B-4T">Microsoft BitNet b1.58 2B-4T ↗</a></dd></div>
-      </dl>
-    </section>
+    <div class="wrap credits">
+      <p>FPGA design by <a href="https://github.com/kyleStadler1">Kyle Stadler</a>.</p>
+      <p>Both prompt lengths produced the same eight recorded IDs.</p>
+    </div>
   </main>
-  <footer><div class="wrap foot"><a class="brand" href="../">Goonix</a><div><a href="../">Product directory</a><a href="https://github.com/kyleStadler1">Kyle Stadler ↗</a></div></div></footer>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="../"><img class="goonix-mark" src="../directory/monogram.svg" width="25" height="25" alt="">Goonix</a>
+      <div><a href="../">Product directory</a><a href="../bonsai-hachi/">Bonsai Hachi →</a></div>
+    </div>
+  </footer>
   <script src="../bonsai-hachi/assets/demo.js?v=2"></script>
 </body>
 </html>

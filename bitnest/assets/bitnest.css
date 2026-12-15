@@ -25,13 +25,6 @@
   --accent: #246057;
   --bright: #a8dbb7;
 }
-.nest-page .hero figure { aspect-ratio: 1.38; border-radius: 5px; }
-.nest-page .brand img { width: 35px; height: auto; image-rendering: pixelated; background: #153a37; border-radius: 4px; }
-.nest-page #demo { scroll-margin-top: 16px; }
+.nest-page .mast .brand img { width: 35px; height: auto; image-rendering: pixelated; background: #153a37; border-radius: 4px; }
 .nest-page .console { background: #183531; }
 .nest-page #tokens .filled { border-color: #669985; background: #24493e; color: #ceefd2; }
-.nest-page .method { max-width: 65ch; margin-top: 14px; color: var(--muted); }
-.nest-page .metrics { margin-bottom: 10px; }
-.nest-page .section-intro > .method { color: var(--muted); }
-.nest-page .arch { padding-block: clamp(38px, 5vw, 74px); }
-.nest-page .hero h1 em { margin-left: 0; }

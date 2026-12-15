@@ -1,0 +1,31 @@
+/* One layout for both accelerator pages, with their own artwork and accent. */
+.product-page .hero h1 {
+  font-size: clamp(45px, 6.4vw, 94px);
+  white-space: nowrap;
+}
+.product-page .hero h1 em { margin-left: 0; }
+.product-page .hero figure {
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.product-page .hero figcaption {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  font-size: 11px;
+}
+.product-page .board img { width: 80%; }
+.product-page .metrics { margin-bottom: 0; }
+.product-page #benchmarks, .product-page #demo { scroll-margin-top: 16px; }
+.product-page .credits { margin-top: 26px; }
+.product-page .foot .goonix-mark {
+  width: 25px;
+  height: 25px;
+  background: transparent;
+}
+@media (max-width: 650px) {
+  .product-page .hero h1 { font-size: clamp(43px, 12vw, 73px); }
+  .product-page .hero figure { aspect-ratio: 1.7; }
+  .product-page .board img { width: 74%; }
+}
