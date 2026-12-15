@@ -1,6 +1,6 @@
 # Goonix product directory
 
-The homepage links to [Bonsai Hachi](./bonsai-hachi/) and [BitNet Koi](./bitnet-koi/). Both products include a replay of their recorded KV260 output.
+The homepage links to [Bonsai Hachi](./bonsai-hachi/) and [BitNest](./bitnest/). Both products include a replay of their recorded KV260 output.
 
 GitHub Pages publishes this repository from the root of `main`. To preview it locally, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/`.
 
