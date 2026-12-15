@@ -69,57 +69,70 @@
     <section class="wrap diagrams" id="architecture" aria-labelledby="systems-heading">
       <div class="section-intro">
         <p class="eyebrow accent"><span class="dash"></span> System architecture</p>
-        <h2 id="systems-heading">Inside the KV260.</h2>
+        <h2 id="systems-heading">Decoder microarchitecture.</h2>
       </div>
       <figure class="schematic" aria-labelledby="diagram-title">
         <figcaption>
           <img src="assets/bonsai.png" width="35" height="25" alt="">
           <h3 id="diagram-title">Bonsai Hachi</h3>
-          <span>Ternary Bonsai 1.7B</span>
+          <span>185 MHz · 28 Qwen3 decoder layers</span>
         </figcaption>
-        <div class="host-strip">
-          <strong>ARM host</strong>
-          <span>Tokenize the prompt <b aria-hidden="true">↓</b> send token IDs</span>
-          <span>Read output IDs <b aria-hidden="true">↑</b> display text</span>
+        <div class="control-strip">
+          <strong>ARM host</strong><span class="interface">⇄ AXI-Lite</span>
+          <strong>Token controller</strong><span class="interface">→</span><strong>Layer sequencer</strong>
         </div>
-        <p class="bus">↕ Host command and status registers</p>
-        <div class="fabric">
-          <h4>FPGA decode loop <span>185 MHz</span></h4>
-          <div class="decode-path">
-            <div class="io-stage">
-              <div class="diagram-node">
-                <strong>Token embedding</strong>
-                <span>Read the token’s row from the striped, tied vocabulary table to form a 2,048-element hidden state.</span>
-              </div>
-            </div>
-            <span class="flow-arrow" aria-hidden="true"></span>
-            <div class="layer-stack">
-              <h5>28 Qwen3 decoder layers</h5>
-              <ol>
-                <li><strong>Input projections</strong><span>RMS-normalize and quantize the input. Project Q, K and V, then normalize Q and K and apply precomputed rotary coefficients.</span></li>
-                <li><strong>Attention and KV update</strong><span>16 query heads share 8 KV heads. Append K and V, then stream 256-position pages through online softmax. Project the result and add the residual.</span></li>
-                <li><strong>Feed-forward and residual</strong><span>Normalize again, project gate and up to 6,144 channels, multiply SiLU(gate) by up, then project down and add the residual.</span></li>
-              </ol>
-            </div>
-            <span class="flow-arrow" aria-hidden="true"></span>
-            <div class="io-stage">
-              <div class="diagram-node">
-                <strong>Tied vocabulary head</strong>
-                <span>Apply final RMSNorm and quantize. Score 151,669 vocabulary rows with the tied projection and keep the highest-scoring ID.</span>
-              </div>
-            </div>
-          </div>
-          <p class="feedback"><span>Next token ID returns to the embedding lookup</span></p>
+        <div class="token-path" aria-label="Autonomous token loop">
+          <span>Token ID</span><b>→</b><span>Embedding<br><small>2,048 values</small></span><b>→</b>
+          <span>Decoder<br><small>28 layers</small></span><b>→</b><span>Final RMSNorm</span><b>→</b><span>Vocabulary head</span>
+          <p class="feedback"><span>↶ Argmax ID to embedding</span></p>
         </div>
-        <p class="bus">↕ Four 128-bit AXI memory ports</p>
-        <div class="ddr">
-          <h4>Board DDR</h4>
-          <dl>
-            <div><dt>Projection weights</dt><dd>Each tile covers 16 output rows. Blocks of 64 inputs carry packed two-bit ternary codes and FP16 scales.</dd></div>
-            <div><dt>Attention history</dt><dd>32,768 positions. The first 512 retain the higher-precision prefix. Later keys and values use six-bit codes with a BF16 scale per group of 32.</dd></div>
-            <div><dt>Position and token data</dt><dd>Precomputed YaRN rotations and prompt/output mailboxes share the 2 GiB reservation with the model and KV cache.</dd></div>
-          </dl>
+        <div class="hardware-grid">
+          <section class="circuit">
+            <h4>Projection engine</h4><p>4 stripes · 16 rows per tile</p>
+            <svg viewBox="0 0 368 132" role="img" aria-labelledby="label-projection desc-projection">
+              <title id="label-projection">Projection engine</title>
+              <desc id="desc-projection">A 128-bit weight FIFO and replicated quantized activations feed two 32-term signed dot sums. Scale factors weight the sums before FP32 accumulation.</desc>
+              <defs><marker id="arrow-projection" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="arrow-tip" d="M0 0 L8 4 L0 8 z"/>
+              </marker></defs>
+              <g class="wires"><path d="M96 26 H117" marker-end="url(#arrow-projection)"/><path d="M96 98 H117" marker-end="url(#arrow-projection)"/><path d="M223 26 H238 V35 H255" marker-end="url(#arrow-projection)"/><path d="M223 98 H245 V48 H255" marker-end="url(#arrow-projection)"/><path d="M311 60 V78" marker-end="url(#arrow-projection)"/></g><g><rect x="2" y="8" width="94" height="36" rx="4"/><text x="49.0" y="23"><tspan x="49.0" dy="0">AXI burst</tspan><tspan x="49.0" dy="14">128 bits</tspan></text></g><g><rect x="119" y="8" width="104" height="36" rx="4"/><text x="171.0" y="23"><tspan x="171.0" dy="0">Weight FIFO</tspan><tspan x="171.0" dy="14">256 beats</tspan></text></g><g><rect x="2" y="80" width="94" height="36" rx="4"/><text x="49.0" y="95"><tspan x="49.0" dy="0">INT8 quant.</tspan><tspan x="49.0" dy="14">32 per scale</tspan></text></g><g><rect x="119" y="80" width="104" height="36" rx="4"/><text x="171.0" y="95"><tspan x="171.0" dy="0">Activation</tspan><tspan x="171.0" dy="14">LUTRAM ×4</tspan></text></g><g><rect x="257" y="24" width="108" height="36" rx="4"/><text x="311.0" y="39"><tspan x="311.0" dy="0">2 × 32-term</tspan><tspan x="311.0" dy="14">signed sums</tspan></text></g><g><rect x="257" y="80" width="108" height="36" rx="4"/><text x="311.0" y="95"><tspan x="311.0" dy="0">Scaled FP32</tspan><tspan x="311.0" dy="14">accumulators</tspan></text></g>
+            </svg>
+          </section>
+          <section class="circuit">
+            <h4>Attention engine</h4><p>16 Q / 8 KV heads · 256-position pages</p>
+            <svg viewBox="0 0 368 132" role="img" aria-labelledby="label-attention desc-attention">
+              <title id="label-attention">Attention engine</title>
+              <desc id="desc-attention">Rotated queries and keys from the KV page buffer feed the score dot product. Online softmax weights the cached values for accumulation.</desc>
+              <defs><marker id="arrow-attention" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="arrow-tip" d="M0 0 L8 4 L0 8 z"/>
+              </marker></defs>
+              <g class="wires"><path d="M104 26 H128" marker-end="url(#arrow-attention)"/><path d="M230 26 H253" marker-end="url(#arrow-attention)"/><path d="M310 44 V78" marker-end="url(#arrow-attention)"/><path d="M104 98 H128" marker-end="url(#arrow-attention)"/><path d="M230 98 H253" marker-end="url(#arrow-attention)"/><path d="M55 80 V61 H179 V46" marker-end="url(#arrow-attention)"/></g><g><rect x="2" y="8" width="102" height="36" rx="4"/><text x="53.0" y="23"><tspan x="53.0" dy="0">Q, K</tspan><tspan x="53.0" dy="14">RoPE</tspan></text></g><g><rect x="130" y="8" width="100" height="36" rx="4"/><text x="180.0" y="23"><tspan x="180.0" dy="0">QKᵀ</tspan><tspan x="180.0" dy="14">dot product</tspan></text></g><g><rect x="255" y="8" width="110" height="36" rx="4"/><text x="310.0" y="23"><tspan x="310.0" dy="0">Online</tspan><tspan x="310.0" dy="14">softmax</tspan></text></g><g><rect x="2" y="80" width="102" height="36" rx="4"/><text x="53.0" y="95"><tspan x="53.0" dy="0">KV page</tspan><tspan x="53.0" dy="14">URAM</tspan></text></g><g><rect x="130" y="80" width="100" height="36" rx="4"/><text x="180.0" y="102"><tspan x="180.0" dy="0">V vectors</tspan></text></g><g><rect x="255" y="80" width="110" height="36" rx="4"/><text x="310.0" y="95"><tspan x="310.0" dy="0">Weighted V</tspan><tspan x="310.0" dy="14">accumulator</tspan></text></g>
+            </svg>
+          </section>
+          <section class="circuit">
+            <h4>Feed-forward datapath</h4><p>6,144 channels · gate/up buffers in URAM</p>
+            <svg viewBox="0 0 368 132" role="img" aria-labelledby="label-ffn desc-ffn">
+              <title id="label-ffn">Feed-forward datapath</title>
+              <desc id="desc-ffn">The normalized state feeds gate and up projections. SiLU of the gate multiplies the up branch. Down projection and a residual addition finish the block.</desc>
+              <defs><marker id="arrow-ffn" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="arrow-tip" d="M0 0 L8 4 L0 8 z"/>
+              </marker></defs>
+              <g class="wires"><path d="M1 62 H13" marker-end="url(#arrow-ffn)"/><path d="M7 62 V3 H324 V6" marker-end="url(#arrow-ffn)"/><path d="M85 62 H92 V26 H101" marker-end="url(#arrow-ffn)"/><path d="M85 62 H92 V98 H101" marker-end="url(#arrow-ffn)"/><path d="M170 26 H188" marker-end="url(#arrow-ffn)"/><path d="M227 44 V78" marker-end="url(#arrow-ffn)"/><path d="M170 98 H208" marker-end="url(#arrow-ffn)"/><path d="M265 98 H282" marker-end="url(#arrow-ffn)"/><path d="M324 80 V46" marker-end="url(#arrow-ffn)"/></g><g><rect x="15" y="44" width="70" height="36" rx="4"/><text x="50.0" y="66"><tspan x="50.0" dy="0">RMSNorm</tspan></text></g><g><rect x="103" y="8" width="67" height="36" rx="4"/><text x="136.5" y="30"><tspan x="136.5" dy="0">Gate</tspan></text></g><g><rect x="103" y="80" width="67" height="36" rx="4"/><text x="136.5" y="102"><tspan x="136.5" dy="0">Up</tspan></text></g><g><rect x="190" y="8" width="75" height="36" rx="4"/><text x="227.5" y="30"><tspan x="227.5" dy="0">SiLU</tspan></text></g><g><rect x="210" y="80" width="55" height="36" rx="4"/><text x="237.5" y="102"><tspan x="237.5" dy="0">×</tspan></text></g><g><rect x="284" y="80" width="81" height="36" rx="4"/><text x="324.5" y="95"><tspan x="324.5" dy="0">Down</tspan><tspan x="324.5" dy="14">projection</tspan></text></g><g><rect x="284" y="8" width="81" height="36" rx="4"/><text x="324.5" y="23"><tspan x="324.5" dy="0">Residual</tspan><tspan x="324.5" dy="14">add</tspan></text></g>
+            </svg>
+          </section>
+          <section class="circuit">
+            <h4>Vocabulary head</h4><p>151,669 rows · projection engine reused</p>
+            <svg viewBox="0 0 368 132" role="img" aria-labelledby="label-head desc-head">
+              <title id="label-head">Vocabulary head</title>
+              <desc id="desc-head">The projection engine scores the tied vocabulary in four stripes and compares their winners to select the next token.</desc>
+              <defs><marker id="arrow-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="arrow-tip" d="M0 0 L8 4 L0 8 z"/>
+              </marker></defs>
+              <g class="wires"><path d="M104 26 H117 V55 H132" marker-end="url(#arrow-head)"/><path d="M104 98 H122 V69 H132" marker-end="url(#arrow-head)"/><path d="M235 62 H261" marker-end="url(#arrow-head)"/></g><g><rect x="2" y="8" width="102" height="36" rx="4"/><text x="53.0" y="23"><tspan x="53.0" dy="0">Quantized</tspan><tspan x="53.0" dy="14">hidden state</tspan></text></g><g><rect x="2" y="80" width="102" height="36" rx="4"/><text x="53.0" y="95"><tspan x="53.0" dy="0">Tied ternary</tspan><tspan x="53.0" dy="14">weight table</tspan></text></g><g><rect x="134" y="44" width="101" height="36" rx="4"/><text x="184.5" y="59"><tspan x="184.5" dy="0">Striped dot</tspan><tspan x="184.5" dy="14">local max ×4</tspan></text></g><g><rect x="263" y="44" width="102" height="36" rx="4"/><text x="314.0" y="59"><tspan x="314.0" dy="0">Argmax</tspan><tspan x="314.0" dy="14">token ID</tspan></text></g>
+            </svg>
+          </section>
         </div>
+        <div class="memory-rail"><b>⇅ 4 × 128-bit AXI</b><span>DDR</span><span>2-bit weights · FP16 scales</span><span>KV: 512-position prefix → Q6 + BF16 scales</span></div>
       </figure>
 
     </section>

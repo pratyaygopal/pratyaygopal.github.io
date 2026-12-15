@@ -2,49 +2,19 @@
   <figcaption>
     <img src="$image" width="35" height="25" alt="">
     <h3 id="diagram-title">$name</h3>
-    <span>$checkpoint</span>
+    <span>$clock MHz · $layer_block</span>
   </figcaption>
-  <div class="host-strip">
-    <strong>ARM host</strong>
-    <span>Tokenize the prompt <b aria-hidden="true">↓</b> send token IDs</span>
-    <span>Read output IDs <b aria-hidden="true">↑</b> display text</span>
+  <div class="control-strip">
+    <strong>ARM host</strong><span class="interface">⇄ AXI-Lite</span>
+    <strong>Token controller</strong><span class="interface">→</span><strong>Layer sequencer</strong>
   </div>
-  <p class="bus">↕ Host command and status registers</p>
-  <div class="fabric">
-    <h4>FPGA decode loop <span>$clock MHz</span></h4>
-    <div class="decode-path">
-      <div class="io-stage">
-        <div class="diagram-node">
-          <strong>Token embedding</strong>
-          <span>$embedding_detail</span>
-        </div>
-      </div>
-      <span class="flow-arrow" aria-hidden="true"></span>
-      <div class="layer-stack">
-        <h5>$layer_block</h5>
-        <ol>
-          <li><strong>Input projections</strong><span>$projection_detail</span></li>
-          <li><strong>Attention and KV update</strong><span>$attention_detail</span></li>
-          <li><strong>Feed-forward and residual</strong><span>$ffn_detail</span></li>
-        </ol>
-      </div>
-      <span class="flow-arrow" aria-hidden="true"></span>
-      <div class="io-stage">
-        <div class="diagram-node">
-          <strong>$head_block</strong>
-          <span>$head_detail</span>
-        </div>
-      </div>
-    </div>
-    <p class="feedback"><span>Next token ID returns to the embedding lookup</span></p>
+  <div class="token-path" aria-label="Autonomous token loop">
+    <span>Token ID</span><b>→</b><span>Embedding<br><small>$hidden_size</small></span><b>→</b>
+    <span>Decoder<br><small>$layer_count layers</small></span><b>→</b><span>Final RMSNorm</span><b>→</b><span>Vocabulary head</span>
+    <p class="feedback"><span>↶ Argmax ID to embedding</span></p>
   </div>
-  <p class="bus">↕ Four 128-bit AXI memory ports</p>
-  <div class="ddr">
-    <h4>Board DDR</h4>
-    <dl>
-      <div><dt>Projection weights</dt><dd>$weight_detail</dd></div>
-      <div><dt>Attention history</dt><dd>$cache_detail</dd></div>
-      <div><dt>$storage_label</dt><dd>$storage_detail</dd></div>
-    </dl>
+  <div class="hardware-grid">
+$circuits
   </div>
+  <div class="memory-rail"><b>⇅ 4 × 128-bit AXI</b><span>DDR</span><span>$weight_store</span><span>$cache_store</span></div>
 </figure>

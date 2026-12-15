@@ -5,6 +5,8 @@ from pathlib import Path
 from string import Template
 from textwrap import indent
 
+from circuits import circuits
+
 source = Path(__file__).resolve().parent
 template = Template((source / "page.html").read_text())
 products = json.loads((source / "content.json").read_text())
@@ -19,6 +21,6 @@ for slug, product in products.items():
     other = products[product["other_slug"]]
     fields = dict(product, other_name=other["name"], other_rate_8=other["rate_8"],
                   other_rate_32=other["rate_32"])
-    diagram = diagram_template.substitute(escaped(product))
+    diagram = diagram_template.substitute(escaped(product), circuits=indent(circuits(product), "    "))
     html = template.substitute(escaped(fields), architecture=indent(diagram, "      "))
     (source.parent / slug / "index.html").write_text(html)
