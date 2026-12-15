@@ -28,9 +28,16 @@
     "reference_label": "FPGA source code",
     "results_url": "https://github.com/pratyaygopal/bonsai-hachi/blob/main/results/rtl.md",
     "layer_block": "28 Qwen3 decoder layers",
-    "layer_detail": "Ternary projections and paged attention",
     "head_block": "Tied vocabulary head",
-    "memory_detail": "Packed weights and a 32,768-position KV cache. From position 512, keys and values use six-bit groups with BF16 scales."
+    "embedding_detail": "Read the token’s row from the striped, tied vocabulary table to form a 2,048-element hidden state.",
+    "projection_detail": "RMS-normalize and quantize the input. Project Q, K and V, then normalize Q and K and apply precomputed rotary coefficients.",
+    "attention_detail": "16 query heads share 8 KV heads. Append K and V, then stream 256-position pages through online softmax. Project the result and add the residual.",
+    "ffn_detail": "Normalize again, project gate and up to 6,144 channels, multiply SiLU(gate) by up, then project down and add the residual.",
+    "head_detail": "Apply final RMSNorm and quantize. Score 151,669 vocabulary rows with the tied projection and keep the highest-scoring ID.",
+    "weight_detail": "Each tile covers 16 output rows. Blocks of 64 inputs carry packed two-bit ternary codes and FP16 scales.",
+    "cache_detail": "32,768 positions. The first 512 retain the higher-precision prefix. Later keys and values use six-bit codes with a BF16 scale per group of 32.",
+    "storage_label": "Position and token data",
+    "storage_detail": "Precomputed YaRN rotations and prompt/output mailboxes share the 2 GiB reservation with the model and KV cache."
   },
   "bitnest": {
     "name": "BitNest",
@@ -61,8 +68,15 @@
     "reference_label": "Model reference code",
     "results_url": "#benchmarks",
     "layer_block": "30 BitNet decoder layers",
-    "layer_detail": "Grouped-query attention and squared-ReLU feed-forward blocks",
     "head_block": "Parallel vocabulary head",
-    "memory_detail": "Packed weights and a BF16 KV cache with five KV heads and 4,096 positions."
+    "embedding_detail": "The FPGA uses the token ID to look up a 2,560-element embedding and loads the hidden state for the first layer.",
+    "projection_detail": "Input RMSNorm feeds ternary Q, K and V projections. Apply rotary position encoding to Q and K.",
+    "attention_detail": "Append K and V to the cache. Each of 5 KV heads serves 4 query heads. Normalize the attention result, project it and add the residual.",
+    "ffn_detail": "Post-attention RMSNorm feeds 6,912-channel gate and up projections. Square ReLU(gate), multiply by up, apply sub-normalization, project down and add the residual.",
+    "head_detail": "Normalize the final hidden state. The parallel head scores 128,256 vocabulary rows and reduces the scores to the ID with the maximum value.",
+    "weight_detail": "Four memory ports stream packed radix-3 projection weights. Each packed byte represents five ternary weights.",
+    "cache_detail": "Each of the 30 layers stores BF16 keys and values for 5 KV heads, 4,096 positions and 128 elements per head.",
+    "storage_label": "Layer workspace",
+    "storage_detail": "Reserved DDR holds the hidden state and intermediate vectors used by the vector, matrix-vector and attention engines."
   }
 }

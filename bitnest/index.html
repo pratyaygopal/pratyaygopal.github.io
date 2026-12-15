@@ -71,56 +71,57 @@
         <p class="eyebrow accent"><span class="dash"></span> System architecture</p>
         <h2 id="systems-heading">Inside the KV260.</h2>
       </div>
-      <div class="schematics">
-        <figure class="schematic">
-          <figcaption>
-            <h3>Bonsai Hachi</h3>
-            <span>Ternary Bonsai 1.7B</span>
-          </figcaption>
-          <div class="diagram-node">
-            <strong>ARM host</strong>
-            <span>Tokenize the prompt and display decoded text</span>
-          </div>
-          <p class="bus"><span>↓ Prompt IDs</span><span>↑ Output IDs</span></p>
-          <div class="fabric">
-            <h4>FPGA decoder <span>185 MHz</span></h4>
-            <div class="decode-path">
-              <div class="diagram-node"><strong>28 Qwen3 decoder layers</strong><span>Ternary projections and paged attention</span></div>
-              <span class="down-arrow" aria-hidden="true">↓</span>
-              <div class="diagram-node"><strong>Tied vocabulary head</strong><span>Argmax selects the next token ID</span></div>
-              <span class="return-path" aria-hidden="true"></span>
+      <figure class="schematic" aria-labelledby="diagram-title">
+        <figcaption>
+          <img src="assets/nest.png" width="35" height="25" alt="">
+          <h3 id="diagram-title">BitNest</h3>
+          <span>BitNet b1.58 2B-4T</span>
+        </figcaption>
+        <div class="host-strip">
+          <strong>ARM host</strong>
+          <span>Tokenize the prompt <b aria-hidden="true">↓</b> send token IDs</span>
+          <span>Read output IDs <b aria-hidden="true">↑</b> display text</span>
+        </div>
+        <p class="bus">↕ Host command and status registers</p>
+        <div class="fabric">
+          <h4>FPGA decode loop <span>245 MHz</span></h4>
+          <div class="decode-path">
+            <div class="io-stage">
+              <div class="diagram-node">
+                <strong>Token embedding</strong>
+                <span>The FPGA uses the token ID to look up a 2,560-element embedding and loads the hidden state for the first layer.</span>
+              </div>
             </div>
-            <p class="feedback"><span aria-hidden="true">↰</span> Selected ID feeds the next decoder step</p>
-          </div>
-          <p class="bus"><span>↕ Four 128-bit AXI ports</span></p>
-          <div class="diagram-node memory"><strong>Board DDR</strong><span>Packed weights and a 32,768-position KV cache. From position 512, keys and values use six-bit groups with BF16 scales.</span></div>
-        </figure>
-
-        <figure class="schematic">
-          <figcaption>
-            <h3>BitNest</h3>
-            <span>BitNet b1.58 2B-4T</span>
-          </figcaption>
-          <div class="diagram-node">
-            <strong>ARM host</strong>
-            <span>Tokenize the prompt and display decoded text</span>
-          </div>
-          <p class="bus"><span>↓ Prompt IDs</span><span>↑ Output IDs</span></p>
-          <div class="fabric">
-            <h4>FPGA decoder <span>245 MHz</span></h4>
-            <div class="decode-path">
-              <div class="diagram-node"><strong>30 BitNet decoder layers</strong><span>Grouped-query attention and squared-ReLU feed-forward blocks</span></div>
-              <span class="down-arrow" aria-hidden="true">↓</span>
-              <div class="diagram-node"><strong>Parallel vocabulary head</strong><span>Argmax selects the next token ID</span></div>
-              <span class="return-path" aria-hidden="true"></span>
+            <span class="flow-arrow" aria-hidden="true"></span>
+            <div class="layer-stack">
+              <h5>30 BitNet decoder layers</h5>
+              <ol>
+                <li><strong>Input projections</strong><span>Input RMSNorm feeds ternary Q, K and V projections. Apply rotary position encoding to Q and K.</span></li>
+                <li><strong>Attention and KV update</strong><span>Append K and V to the cache. Each of 5 KV heads serves 4 query heads. Normalize the attention result, project it and add the residual.</span></li>
+                <li><strong>Feed-forward and residual</strong><span>Post-attention RMSNorm feeds 6,912-channel gate and up projections. Square ReLU(gate), multiply by up, apply sub-normalization, project down and add the residual.</span></li>
+              </ol>
             </div>
-            <p class="feedback"><span aria-hidden="true">↰</span> Selected ID feeds the next decoder step</p>
+            <span class="flow-arrow" aria-hidden="true"></span>
+            <div class="io-stage">
+              <div class="diagram-node">
+                <strong>Parallel vocabulary head</strong>
+                <span>Normalize the final hidden state. The parallel head scores 128,256 vocabulary rows and reduces the scores to the ID with the maximum value.</span>
+              </div>
+            </div>
           </div>
-          <p class="bus"><span>↕ Four 128-bit AXI ports</span></p>
-          <div class="diagram-node memory"><strong>Board DDR</strong><span>Packed weights and a BF16 KV cache with five KV heads and 4,096 positions.</span></div>
-        </figure>
+          <p class="feedback"><span>Next token ID returns to the embedding lookup</span></p>
+        </div>
+        <p class="bus">↕ Four 128-bit AXI memory ports</p>
+        <div class="ddr">
+          <h4>Board DDR</h4>
+          <dl>
+            <div><dt>Projection weights</dt><dd>Four memory ports stream packed radix-3 projection weights. Each packed byte represents five ternary weights.</dd></div>
+            <div><dt>Attention history</dt><dd>Each of the 30 layers stores BF16 keys and values for 5 KV heads, 4,096 positions and 128 elements per head.</dd></div>
+            <div><dt>Layer workspace</dt><dd>Reserved DDR holds the hidden state and intermediate vectors used by the vector, matrix-vector and attention engines.</dd></div>
+          </dl>
+        </div>
+      </figure>
 
-      </div>
     </section>
     <section class="wrap arch" aria-labelledby="architecture-heading">
       <div class="section-intro">

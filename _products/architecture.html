@@ -1,23 +1,50 @@
-<figure class="schematic">
+<figure class="schematic" aria-labelledby="diagram-title">
   <figcaption>
-    <h3>$name</h3>
+    <img src="$image" width="35" height="25" alt="">
+    <h3 id="diagram-title">$name</h3>
     <span>$checkpoint</span>
   </figcaption>
-  <div class="diagram-node">
+  <div class="host-strip">
     <strong>ARM host</strong>
-    <span>Tokenize the prompt and display decoded text</span>
+    <span>Tokenize the prompt <b aria-hidden="true">↓</b> send token IDs</span>
+    <span>Read output IDs <b aria-hidden="true">↑</b> display text</span>
   </div>
-  <p class="bus"><span>↓ Prompt IDs</span><span>↑ Output IDs</span></p>
+  <p class="bus">↕ Host command and status registers</p>
   <div class="fabric">
-    <h4>FPGA decoder <span>$clock MHz</span></h4>
+    <h4>FPGA decode loop <span>$clock MHz</span></h4>
     <div class="decode-path">
-      <div class="diagram-node"><strong>$layer_block</strong><span>$layer_detail</span></div>
-      <span class="down-arrow" aria-hidden="true">↓</span>
-      <div class="diagram-node"><strong>$head_block</strong><span>Argmax selects the next token ID</span></div>
-      <span class="return-path" aria-hidden="true"></span>
+      <div class="io-stage">
+        <div class="diagram-node">
+          <strong>Token embedding</strong>
+          <span>$embedding_detail</span>
+        </div>
+      </div>
+      <span class="flow-arrow" aria-hidden="true"></span>
+      <div class="layer-stack">
+        <h5>$layer_block</h5>
+        <ol>
+          <li><strong>Input projections</strong><span>$projection_detail</span></li>
+          <li><strong>Attention and KV update</strong><span>$attention_detail</span></li>
+          <li><strong>Feed-forward and residual</strong><span>$ffn_detail</span></li>
+        </ol>
+      </div>
+      <span class="flow-arrow" aria-hidden="true"></span>
+      <div class="io-stage">
+        <div class="diagram-node">
+          <strong>$head_block</strong>
+          <span>$head_detail</span>
+        </div>
+      </div>
     </div>
-    <p class="feedback"><span aria-hidden="true">↰</span> Selected ID feeds the next decoder step</p>
+    <p class="feedback"><span>Next token ID returns to the embedding lookup</span></p>
   </div>
-  <p class="bus"><span>↕ Four 128-bit AXI ports</span></p>
-  <div class="diagram-node memory"><strong>Board DDR</strong><span>$memory_detail</span></div>
+  <p class="bus">↕ Four 128-bit AXI memory ports</p>
+  <div class="ddr">
+    <h4>Board DDR</h4>
+    <dl>
+      <div><dt>Projection weights</dt><dd>$weight_detail</dd></div>
+      <div><dt>Attention history</dt><dd>$cache_detail</dd></div>
+      <div><dt>$storage_label</dt><dd>$storage_detail</dd></div>
+    </dl>
+  </div>
 </figure>

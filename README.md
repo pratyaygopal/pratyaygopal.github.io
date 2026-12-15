@@ -6,4 +6,4 @@ GitHub Pages publishes this repository from the root of `main`. To preview it lo
 
 DevRaQ is unlisted and remains publicly reachable by direct link. Its former page URLs forward to their counterparts under `/devraq/`. DevRaQ’s generator and editing notes are in [its README](./devraq/README.md).
 
-Edit accelerator copy in `_products/content.json` and layout in `_products/page.html`. The two system diagrams share `_products/architecture.html`. Run `python3 _products/render.py` and commit the two rendered pages with the source changes.
+Edit accelerator copy in `_products/content.json` and layout in `_products/page.html`. Each product page renders its own decoder diagram using `_products/architecture.html` and that product’s stage and memory descriptions. Run `python3 _products/render.py` and commit the two rendered pages with the source changes.

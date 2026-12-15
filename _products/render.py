@@ -15,12 +15,10 @@ def escaped(fields):
 
 
 diagram_template = Template((source / "architecture.html").read_text())
-architectures = "\n".join(indent(diagram_template.substitute(escaped(product)), "        ")
-                          for product in products.values())
-
 for slug, product in products.items():
     other = products[product["other_slug"]]
     fields = dict(product, other_name=other["name"], other_rate_8=other["rate_8"],
                   other_rate_32=other["rate_32"])
-    html = template.substitute(escaped(fields), architectures=architectures)
+    diagram = diagram_template.substitute(escaped(product))
+    html = template.substitute(escaped(fields), architecture=indent(diagram, "      "))
     (source.parent / slug / "index.html").write_text(html)
